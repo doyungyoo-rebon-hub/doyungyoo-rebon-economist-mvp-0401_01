@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>리본인텔리전스 데이터 제공 가치 상세 명세서 (B2B 제안용)</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 13mm 12mm;
+  }
+  body {
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "NanumGothic", sans-serif;
+    color: #1e293b;
+    line-height: 1.5;
+    font-size: 9.2pt;
+  }
+  .header-box {
+    border-bottom: 2.5px solid #0f172a;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .eyebrow {
+    font-size: 8.5pt;
+    font-weight: bold;
+    color: #1d4ed8;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 16pt;
+    color: #0f172a;
+    margin: 0 0 6px 0;
+  }
+  h2 {
+    font-size: 12.5pt;
+    color: #0f172a;
+    border-left: 4px solid #0f172a;
+    padding-left: 8px;
+    margin: 18px 0 8px 0;
+  }
+  h3 {
+    font-size: 10.5pt;
+    color: #1d4ed8;
+    margin: 14px 0 6px 0;
+  }
+  .subtitle {
+    font-size: 9.2pt;
+    color: #475569;
+    margin: 0;
+  }
+  .summary-banner {
+    background-color: #f8fafc;
+    border-left: 4px solid #1d4ed8;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 9.2pt;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-bottom: 14px;
+  }
+  th {
+    background-color: #0f172a;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    padding: 7px 6px;
+    border: 1px solid #334155;
+    font-size: 8.8pt;
+    vertical-align: middle;
+  }
+  td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 6px;
+    vertical-align: top;
+    font-size: 8.3pt;
+    word-wrap: break-word;
+  }
+  tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+  .col-area { width: 13%; font-weight: bold; color: #0f172a; background-color: #eff6ff !important; }
+  .col-ext { width: 13%; font-weight: bold; color: #0f172a; background-color: #f0fdf4 !important; }
+  .tag {
+    display: inline-block;
+    font-size: 7.5pt;
+    color: #475569;
+    font-weight: normal;
+    margin-top: 3px;
+  }
+  .spec-card {
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    page-break-inside: avoid;
+  }
+  .spec-card ul {
+    margin: 4px 0 6px 0;
+    padding-left: 18px;
+  }
+  .spec-card li {
+    margin-bottom: 3px;
+  }
+  .formula-box {
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 7px 10px;
+    margin: 6px 0;
+    font-family: "Consolas", "Malgun Gothic", monospace;
+    font-size: 8.5pt;
+    color: #0f172a;
+  }
+  .sample-box {
+    background-color: #f8fafc;
+    border-left: 3px solid #0284c7;
+    padding: 6px 10px;
+    margin-top: 6px;
+    font-size: 8.5pt;
+  }
+  .code-block {
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 8px 10px;
+    font-family: "Consolas", monospace;
+    font-size: 8pt;
+    white-space: pre-wrap;
+    margin-top: 6px;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .small-table th {
+    background-color: #334155;
+    font-size: 8.3pt;
+    padding: 5px;
+  }
+  .small-table td {
+    text-align: center;
+    font-size: 8.3pt;
+    padding: 5px;
+  }
+</style>
+</head>
+<body>
+  <div class="header-box">
+    <div class="eyebrow">REBON INTELLIGENCE · B2B DATA &amp; PARTNERSHIP SPECIFICATION</div>
+    <h1>애널리스트 평가·리서치 데이터 제공 가치 상세 명세서</h1>
+    <p class="subtitle">Part 1. 핵심 포지셔닝 &nbsp;|&nbsp; Part 2. 상세 6열 마스터 테이블 &nbsp;|&nbsp; Part 3. 7대 영역별 심층 명세 (수집 필드 · 산출 공식 · 검증 기준 · 샘플)</p>
+  </div>
+
+  <div class="summary-banner">
+    <strong>핵심 포지셔닝:</strong> 우리 시스템은 증권사 리서치 데이터에 <strong>금융감독원 Open DART 전자공시 · KRX 한국거래소 실제 시세 · 독자적 9항목 가중 평균 오차율 모델</strong>을 결합해, 타사 리포트 원문 저작권 침해 없이 <strong>“어떤 애널리스트의 어떤 리포트를 얼마나 신뢰할 수 있는가”</strong>를 정량 지수와 근거 인용으로 공급하는 <strong>금융 리서치 인텔리전스 엔진</strong>입니다.<br>
+    <strong>현행 + 확장 구조:</strong> 현행 정제 실물 평가 체계(<code>8,033건 · 333명 · 29개 증권사 · 10대 섹터</code>)를 기반으로 향후 <strong>20GB 실물 PDF(약 1.5만~2.5만 편)</strong> 및 외부 수집 DB와 연계해 대용량 RAG·B2B 지수 API까지 확장합니다.
+  </div>
+
+  <h2>Part 2. 상세 6열 단일 마스터 테이블 (핵심 1~6 + 확장 7)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:13%;">제공 영역 (구분)</th>
+        <th style="width:17%;">1. 수집 데이터 (Input)</th>
+        <th style="width:19%;">2. 가공 · 검증 데이터 (Processing)</th>
+        <th style="width:18%;">3. 제공 인사이트 (Insight)</th>
+        <th style="width:16%;">4. 데이터 규모 · 갱신 주기</th>
+        <th style="width:17%;">5. B2B 고객 활용 가치</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-area">[핵심 1] 실물 리서치 &amp; 정합성 검증<br><span class="tag">(외부 수집 DB + 향후 20GB PDF 원천 포함)</span></td>
+        <td>• 증권사 리포트 메타·본문·PDF 원문 <em>(종목코드·증권사·애널리스트·발간일·목표주가·발간일 현재주가·투자의견)</em><br>• 증권사 사명 이력 및 현직 인명부</td>
+        <td>• <strong>3중 무결성 필터링</strong>(비정상·퇴사·가상 종목 제거, 해시 증적, 사명·섹터 표준화)<br>• KRX 6자리 검증, KRX 종가 ±3% 대조, 네이버 v2(±14일) 매칭, <strong>10대 표준 섹터</strong> 정규화</td>
+        <td>• <strong>신뢰 가능한 시장 컨센서스 및 커버리지 지도</strong><br>• 비정상·중복·퇴사자 노이즈가 제거된 종목·산업별 실물 리서치 지도</td>
+        <td>• <strong>현행</strong>: 정제 8,033건 <em>(원시 9,518건 중 1,485건 정제)</em><br>• <strong>목표</strong>: 20GB 실물 PDF <em>(약 1.5만~2.5만 편 · 20~30만p)</em><br>• <strong>주기</strong>: 일/월 배치 · 외부 DB 동기화</td>
+        <td>• 금융사·핀테크 자체 리서치 DB 정제 비용 대폭 절감<br>• 신뢰할 수 있는 시장 컨센서스 기준점(SSOT) 확보</td>
+      </tr>
+      <tr>
+        <td class="col-area">[핵심 2] 실적 추정 정밀도 평가<br><span class="tag">(현행 핵심 평가 엔진)</span></td>
+        <td>• 애널리스트 분기별 추정치 <em>(매출액·영업이익·순이익)</em><br>• <strong>Open DART</strong> 분기·반기·사업보고서 확정 연결 실적</td>
+        <td>• <strong>9항목 가중 평균 오차율 모델</strong>(1Q 20%·2Q 30%·3Q 50% × 영업이익 60%·매출 20%·순이익 20%) 산출<br>• 정확도 <code>(1 - WAER)×100</code> 환산 및 단위 검증</td>
+        <td>• <strong>‘실적을 가장 정확히 맞추는’ 애널리스트 신뢰도 지수</strong><br>• 섹터·분기·재무지표별 추정 정밀도 벤치마크</td>
+        <td>• <strong>현행</strong>: 333명 × 9항목 = 약 3,000개 세부 오차 지표<br>• <strong>목표</strong>: 전 상장사 분기 공시 확장<br>• <strong>주기</strong>: 분기 DART 확정 직후 + 수시 재산출</td>
+        <td>• 펀드매니저·리서치팀 실적 컨센서스 가중치 반영<br>• 펀더멘털 추정 역량 기반 리서치 품질 객관화</td>
+      </tr>
+      <tr>
+        <td class="col-area">[핵심 3] 목표주가 적중도 &amp; 괴리율 검증<br><span class="tag">(현행 핵심 평가 엔진)</span></td>
+        <td>• 리포트 제시 목표주가·투자의견(BUY/HOLD/SELL)<br>• <strong>KRX 실제 주가 궤적(3·6·12개월)</strong> 및 발간일 종가·최고가</td>
+        <td>• <strong>목표가 도달률 및 괴리율 정밀 스코어링</strong> <em>(도달 88~99점 보정 / 미도달 35~88점 감점)</em><br>• 의견-목표가 모순 및 극단 괴리율(±200~300%) 차단</td>
+        <td>• <strong>과도한 매수 편향을 걸러내는 현실적 목표가 신뢰 지표</strong><br>• 투자의견 대비 실제 주가 도달률·괴리율 시계열 평가</td>
+        <td>• <strong>현행</strong>: 333명 커버리지 전수 평가<br>• <strong>목표</strong>: 20GB 전 리포트 단건 시계열 추적<br>• <strong>주기</strong>: 장 마감 기준 일간/월간 누적 검증</td>
+        <td>• 개인·기관 투자 플랫폼 목표주가 현실성 보조지표<br>• 과장 리포트 필터링 및 투자자 보호 리스크 관리</td>
+      </tr>
+      <tr>
+        <td class="col-area">[핵심 4] 애널리스트 종합 평가 · 어워즈 거버넌스<br><span class="tag">(현행 핵심 + 미디어 제휴)</span></td>
+        <td>• 정량·정성 <strong>6대 KPI</strong> <em>(실적 40%·목표가 30%·논리 10%·리스크 10%·빈도 5%·SNS/언론 5%)</em><br>• 협회/증권사 규정(24개 대상사 + 5개 제외사 + 퇴사자 승계)</td>
+        <td>• <strong>100점 만점 종합 랭킹, 동점자 규율(5단계), 5단계 심사평</strong> 산출<br>• 대상 섹터 단독 통합(1+9=10인) 및 퇴사자·제외사 차순위 승계</td>
+        <td>• <strong>공인 어워즈 콘텐츠, 미디어 제휴 및 섹터별 베스트 애널리스트 추천</strong><br>• 종합 대상 1인 + 9개 섹터 챔피언 공식 선정 및 총평 백서</td>
+        <td>• <strong>현행</strong>: 333명 종합 순위 · 49개 슬롯 · 10인 수상자 심사평<br>• <strong>주기</strong>: 연간 공인 확정(10월 말) + 반기/분기 집계</td>
+        <td>• 경제지·미디어 공동 어워즈 및 스폰서십 수익화<br>• 증권사 리서치센터 대외 공신력·성과 평가 벤치마크</td>
+      </tr>
+      <tr>
+        <td class="col-area">[핵심 5] AI 리서치 · 대용량 RAG &amp; 금융 온톨로지<br><span class="tag">(20GB 확장 목표 포함)</span></td>
+        <td>• 검증된 리포트 문단 청크<br>• 6종 노드(섹터·기업·애널리스트·청크·DART공시·리스크) 지식그래프</td>
+        <td>• <strong>공급망·경쟁사·리스크 인과관계 추출 및 인용 기반 추론</strong> <em>(Quote-First)</em><br>• 폐쇄형 근거·기권 우선·단위 고정 등 할루시네이션 차단 6대 규칙</td>
+        <td>• <strong>할루시네이션을 억제한 근거 중심 AI 리서치 및 공급망 리스크 조기 경보</strong><br>• 산업 밸류체인 연쇄 영향 분석 브리핑</td>
+        <td>• <strong>현행</strong>: 온톨로지 70요소 + AI 요약 3,528건<br>• <strong>목표</strong>: 20GB 기반 30~60만 청크 + 동적 그래프<br>• <strong>주기</strong>: 신규 리포트 유입 시 비동기 증분 색인</td>
+        <td>• 기관·PB용 차세대 AI 투자 어시스턴트(RAG) 고도화<br>• 복잡한 산업 공급망·경쟁 리스크 선제 모니터링</td>
+      </tr>
+      <tr>
+        <td class="col-area">[핵심 6] B2B API · 파생 지수 공급 게이트웨이<br><span class="tag">(사업화 확장 목표)</span></td>
+        <td>• 원문 저작물(PDF·본문)을 물리 분리한 <strong>표준 평가 점수·오차율·컨센서스 통계</strong></td>
+        <td>• <strong>산업 표준(10대 섹터) 스키마 및 감사 추적(Audit Trail) API 패키징</strong><br>• Allowlist 기반 파생 지표만 추출, 산출식·해시 메타 결합</td>
+        <td>• <strong>금융사·핀테크 앱·AI 에이전트에 즉시 탑재 가능한 리서치 신뢰도 API</strong><br>• FinDX 유통 및 자본시장법 비규제 통계 규격 준수</td>
+        <td>• <strong>규모</strong>: 애널리스트·섹터·종목별 파생 지수 API<br>• <strong>주기</strong>: 일간/분기 평가 배치 반영 + 실시간 조회(SLA)</td>
+        <td>• 로보어드바이저·증권 앱·AI 에이전트 품질 가중치 탑재<br>• 저작권·자본시장법 리스크를 분리한 합법적 수익화</td>
+      </tr>
+      <tr>
+        <td class="col-ext">[확장 7] IRP 퇴직연금 성과 &amp; 포트폴리오 비교<br><span class="tag">(웰스테크 확장 영역)</span></td>
+        <td>• 업권별(증권·은행·보험) 퇴직연금 적립금·수익률(1/3/5년)·수수료·디폴트옵션<br>• 대표 ETF 티커·총보수·배당률</td>
+        <td>• <strong>위험/안전자산(70:30) 규제 기반 모델 포트폴리오 비교 지표</strong> 산출<br>• 세액공제(900만원 한도·16.5%/13.2%) 및 수수료 절감 시뮬레이션</td>
+        <td>• <strong>연금 자산배분 상품 비교 및 웰스테크 콘텐츠 연계</strong><br>• 성향별 4종 IRP 포트폴리오·금융사 실질 성과 랭킹</td>
+        <td>• <strong>현행</strong>: 13개 금융사 · 모델 포트폴리오 4종(21개 자산)<br>• <strong>목표</strong>: 통합연금포털 주기적 연동<br>• <strong>주기</strong>: 분기/반기 공시 기준 업데이트</td>
+        <td>• 은행·증권·핀테크 연금 플랫폼 상품 비교 툴 제휴<br>• 퇴직연금 실물이전 시장 내 고객 유치·자산배분 마케팅</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h2>Part 3. 7대 영역별 심층 명세 (수집 필드 · 산출 공식 · 검증 기준 · 샘플 예시)</h2>
+
+  <div class="spec-card">
+    <h3>[핵심 1] 실물 리서치 &amp; 정합성 검증</h3>
+    <ul>
+      <li><strong>수집 원천 및 세부 필드:</strong> 국내 29개 증권사 리포트(외부 수집 DB·네이버페이 증권 v2·향후 20GB PDF 원본). 핵심 필드: <code>stockCode</code>(KRX 6자리), <code>stockName</code>(종목명), <code>brokerName</code>(증권사), <code>analystName</code>(애널리스트), <code>publishDate</code>(발간일), <code>reportTitle</code>(제목), <code>targetPrice</code>(목표주가), <code>currentPrice</code>(현재주가), <code>investmentOpinion</code>(투자의견), <code>nid</code>(단건 ID), <code>contentHash</code>(SHA-256 해시)</li>
+      <li><strong>3중 무결성 검증 기준:</strong> ① 정적 이상치 스캔(<code>000000</code> 등 비정규 코드·반복 템플릿 제목 제거), ② 외부 교차검증(네이버 v2 <code>±14일</code> 매칭 · KRX 종가 <code>±3%</code> 대조 · DART 실적 대조; 한투/삼성/NH/KB 비제휴사는 실물 PDF로 분리 확인), ③ 인사·정규화(퇴사자·미발간자 격리 <code>9,518건→8,033건</code>, 구사명 정규화 <code>DB금융투자→DB증권</code>·<code>하이투자→iM</code>·<code>신한금투→신한투자</code>·<code>이베스트→LS</code>, <strong>10대 표준 섹터</strong> 매핑)</li>
+    </ul>
+    <div class="sample-box"><strong>샘플 예시:</strong> <code>다올투자증권</code> 발간분과 현직 <code>키움증권</code> 발간분을 통합해 <code>이한결</code> 연구원 실적으로 연속 집계 / 크롤링 노이즈로 오분류된 <code>오광영(신영증권)→금융·지주</code>, <code>김귀연(대신증권)→자동차·모빌리티</code> 정밀 재배치</div>
+  </div>
+
+  <div class="spec-card">
+    <h3>[핵심 2] 실적 추정 정밀도 평가 (9항목 가중 평균 오차율 모델)</h3>
+    <ul>
+      <li><strong>수집 세부 항목:</strong> 리포트 내 <code>1Q·2Q·3Q</code> 분기별 <code>매출액·영업이익·순이익</code> 추정치(억원, 연결 기준) + Open DART 전자공시 확정 실적(<code>receptionNumber</code> 14자리, <code>filingDate</code>, <code>periodCovered</code>)</li>
+    </ul>
+    <div class="formula-box">개별 오차율 E_i = |실제 확정 실적_i - 추정치_i| / |실제 확정 실적_i|  |  가중 평균 오차율 WAER = Σ(E_i × W_i)  |  정확도 점수(40%) = clamp[0, 100]((1 - WAER) × 100)</div>
+    <table class="small-table">
+      <thead>
+        <tr>
+          <th>분기 \ 재무지표</th>
+          <th>영업이익 (지표 가중치 60%)</th>
+          <th>매출액 (지표 가중치 20%)</th>
+          <th>순이익 (지표 가중치 20%)</th>
+          <th>시기별 합계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1Q (시기 가중치 20%)</strong></td><td><strong>12%</strong> (0.12)</td><td>4% (0.04)</td><td>4% (0.04)</td><td>20%</td></tr>
+        <tr><td><strong>2Q (시기 가중치 30%)</strong></td><td><strong>18%</strong> (0.18)</td><td>6% (0.06)</td><td>6% (0.06)</td><td>30%</td></tr>
+        <tr><td><strong>3Q (시기 가중치 50%)</strong></td><td><strong>30%</strong> (0.30)</td><td>10% (0.10)</td><td>10% (0.10)</td><td>50%</td></tr>
+      </tbody>
+    </table>
+    <div class="sample-box"><strong>샘플 예시:</strong> <code>한유정(한화투자증권 · 소비재/유통/음식료)</code> 1Q~3Q 9항목 가중 평균 오차율 <strong>2.10%</strong> → 실적 추정 정확도 <strong>97.9점</strong> 산출</div>
+  </div>
+
+  <div class="spec-card">
+    <h3>[핵심 3] 목표주가 적중도 &amp; 괴리율 검증</h3>
+    <ul>
+      <li><strong>수집 세부 항목:</strong> <code>targetPrice</code>(목표주가), <code>priceAtPublish</code>(발간일 종가), <code>investmentOpinion</code>(투자의견), <code>priceAfter3m/6m/12m</code>(KRX 3·6·12개월 실제 주가), <code>maxPrice = max(3M, 6M, 12M)</code></li>
+      <li><strong>이상치·편향 차단:</strong> <code>BUY</code> 의견이면서 목표가 ≤ 현재가인 모순 건, 근거 없는 <code>±200~300%</code> 초과 극단 괴리율 레코드 자동 차단</li>
+    </ul>
+    <div class="formula-box">괴리율(%) = (maxPrice - 목표주가) / 목표주가 × 100<br>• 목표가 도달(maxPrice ≥ 목표주가): 점수(30%) = clamp[88.0, 99.0](96.0 - min(8, 괴리율 / 15 × 2))<br>• 목표가 미도달(maxPrice &lt; 목표주가): 점수(30%) = clamp[35.0, 88.0](92.0 - |괴리율| × 1.5)</div>
+    <div class="sample-box"><strong>샘플 예시:</strong> 발간가 <code>73,000원</code> · 목표가 <code>96,000원</code> 제시 후 12개월 내 최고 <code>98,500원</code> 도달(괴리율 +2.6%) → <strong>95.7점</strong> / 목표가 <code>100,000원</code> 제시 후 최고 <code>82,000원</code>(괴리율 -18.0%) → 미도달 감점 <strong>65.0점</strong></div>
+  </div>
+
+  <div class="spec-card">
+    <h3>[핵심 4] 애널리스트 종합 평가 · 어워즈 거버넌스</h3>
+    <ul>
+      <li><strong>6대 KPI 배점 (100%):</strong> 실적 추정 <strong>40%</strong> + 목표주가 <strong>30%</strong> + 투자 논리 타당성 <strong>10%</strong>(<code>S:98 / A:92 / B:85 / C:75</code>) + 위험 요소 분석 <strong>10%</strong>(<code>S:97 / A:90 / B:82</code>) + 발간 빈도 <strong>5%</strong>(<code>clamp[70,99](75+편수×1.5)</code>) + SNS·언론 빈도 <strong>5%</strong>(각 2.5%)</li>
+      <li><strong>5단계 동점자 규율 &amp; 승계 규정:</strong> ① 목표주가(30%) → ② 실적 추정(40%) → ③ 투자 논리(10%) → ④ 위험 분석(10%) → ⑤ 발간 빈도(5%) 순 정렬. 종합 대상 배출 섹터(소비재 <code>한유정 97.15점</code>)는 별도 섹터 시상을 통합(<strong>대상 1 + 섹터 9 = 최종 10인</strong>). 시상 제외 5개사(IBK·삼성·한투·대신·iM) 및 퇴사자(<code>이선화→지인해</code>, <code>이지호→이한결</code>)는 정량 점수 보존 후 차순위 공식 승계.</li>
+    </ul>
+    <div class="sample-box"><strong>5단계 심사평 구조:</strong> ① 수상 총평(Executive Summary) → ② 핵심 지표 정밀 평가 → ③ 대표 발간 리포트 하이라이트 → ④ 하반기 전망 및 투자자 제언 → ⑤ 최종 심사위원단 수여사(Honor Citation)</div>
+  </div>
+
+  <div class="spec-card">
+    <h3>[핵심 5] AI 리서치 · 대용량 RAG &amp; 금융 온톨로지 (20GB 확장 목표)</h3>
+    <ul>
+      <li><strong>지식그래프 스키마:</strong> 6종 노드(<code>sector</code>·<code>company</code>·<code>analyst</code>·<code>report_chunk</code>·<code>dart_fact</code>·<code>risk_factor</code>) × 8종 관계(<code>SUPPLIES_TO</code>·<code>COMPETES_WITH</code>·<code>COVERED_BY</code>·<code>FACT_CHECKED_WITH</code>·<code>PREDICTS</code>·<code>EXPOSES_RISK</code>·<code>BELONGS_TO</code>·<code>OUTPERFORMS</code>)</li>
+      <li><strong>할루시네이션 원천 차단 6대 규칙:</strong> ① 폐쇄형 근거(Closed-World), ② 기권 우선(근거 없으면 <code>"확인불가"</code>/<code>null</code> 반환), ③ 가상·시뮬레이션 금지, ④ 원문 문장 선행 인용(Quote-First), ⑤ 회계 기준·단위 고정(연결/별도·조원/억원), ⑥ 출력 직전 역방향 전수 대조</li>
+    </ul>
+    <div class="sample-box"><strong>샘플 예시:</strong> <code>"SK하이닉스 HBM4 공급망 리스크"</code> 질의 시 <code>한미반도체(SUPPLIES_TO)</code>·<code>DART 영업이익(FACT_CHECKED_WITH)</code>·<code>중국 CXMT 공급과잉(EXPOSES_RISK)</code> 노드를 추적하고 검증된 애널리스트 가중치를 반영한 인용 브리핑 출력</div>
+  </div>
+
+  <div class="spec-card">
+    <h3>[핵심 6] B2B API · 파생 지수 공급 게이트웨이</h3>
+    <ul>
+      <li><strong>Allowlist(제공 허용) vs Blocklist(원문 차단):</strong> <code>analystId</code>·<code>canonicalSector</code>·<code>totalScore</code>·<code>rank</code>·<code>kpi2026</code>·<code>weightedAverageErrorRatePct</code>·<code>targetPriceAccuracy</code>·<code>auditTrail</code>만 API로 공급하며, 저작권 리스크가 있는 원본 PDF 및 리포트 전체 본문(<code>bodyText</code>·<code>paragraphs</code>)은 물리 차단</li>
+      <li><strong>규제 컴플라이언스:</strong> 1:1 매매 추천·투자 조언을 배제한 과거 실적 기반 객관적 통계 지표만 제공해 자본시장법 투자자문·유사투자자문 규제를 분리하고 금융데이터거래소(FinDX) 유통 요건을 충족</li>
+    </ul>
+    <div class="code-block">{ "schemaVersion": "v2.0", "analystId": "hof_한유정___소비재_유통_음식료", "brokerName": "한화투자증권", "canonicalSector": "소비재/유통/음식료", "trustIndex": { "totalScore": 97.15, "rank": 1, "targetPriceAccuracy": 76.5, "earningsEstAccuracy": 97.9, "weightedAverageErrorRatePct": "2.10%" }, "governance": { "isTarget24": true, "isAwardExcluded": false, "isResigned": false }, "auditTrail": { "formulaVersion": "WAER-9-v1.9.1", "dartCrossChecked": true } }</div>
+  </div>
+
+  <div class="spec-card">
+    <h3>[확장 7] IRP 퇴직연금 성과 &amp; 포트폴리오 비교</h3>
+    <ul>
+      <li><strong>수집 세부 필드:</strong> 13개 금융사(증권·은행·보험)별 <code>totalBalanceEok</code>(적립금), <code>nonGuaranteedYield1Y/3Y/5Y</code>(실적배당형), <code>guaranteedYield1Y</code>(원리금보장형), <code>defaultOptionRank/Yield1Y</code>, <code>onlineFeeRate</code>, <code>topRecommendedEtf</code> 및 ETF별 총보수·배당률</li>
+      <li><strong>규제·절세 연산 기준:</strong> 퇴직연금 감독규정(<strong>위험자산 최대 70% : 안전자산 최소 30%</strong>) 자동 검증, 세액공제(연 900만원 한도: 총급여 5,500만원 이하 <code>148.5만원·16.5%</code> / 초과 <code>118.8만원·13.2%</code>) 산출</li>
+    </ul>
+    <div class="sample-box"><strong>샘플 예시:</strong> <code>미래에셋증권</code>(적립금 154,200억·실적배당 1년 16.84%·5년 48.90%·비대면 0.0%) vs 업권 평균(증권 14.82% vs 은행 8.94%) 비교 및 <code>공격투자형(70:30)</code>·<code>중립배당형(60:40)</code>·<code>안정성장형(TDF)</code> 등 4종 포트폴리오 제공</div>
+  </div>
+</body>
+</html>

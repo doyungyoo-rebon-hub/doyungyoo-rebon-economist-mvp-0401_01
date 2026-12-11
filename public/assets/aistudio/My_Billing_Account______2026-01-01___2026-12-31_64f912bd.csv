@@ -1,0 +1,39 @@
+서비스 설명,서비스 ID,SKU 설명,SKU ID,사용량,사용량 단위,사용 비용(₩),협상 할인(₩),절감 프로그램(₩),기타 절감(₩),반올림되지 않은 소계(₩),소계(₩),이전 기간 대비 소계 변동률
+Gemini API,AEFD-7695-64FA,Generate content input token count gemini 4 neon text,25D2-14F6-B4CC,"19,365,932",count,78058,0,0,0,78058.165206,78058,신규
+Cloud SQL,9662-B51E-5089,Cloud SQL for PostgreSQL: Developer Compute in Singapore,EF01-3E24-56CC,280.39,hour,33925,0,0,0,33924.919446,33925,신규
+Gemini API,AEFD-7695-64FA,Generate content output token count gemini 4 neon text,2F66-38A2-E6E5,"1,567,240",count,31585,0,0,0,31585.332081,31585,신규
+Gemini API,AEFD-7695-64FA,Generate content cached input token count gemini 4 neon text,CACD-9ACC-DF95,"124,055,355",count,25001,0,0,0,25001.464886,25001,신규
+Gemini API,AEFD-7695-64FA,Generate content input token count gemini 4 carbon text,11A8-D415-F085,"3,513,377",count,18877,0,0,0,18877.444860,18877,신규
+Gemini API,AEFD-7695-64FA,Generate content cached input token count gemini 4 carbon text,928E-2F02-F602,"51,830,533",count,13924,0,0,0,13924.324493,13924,신규
+Gemini API,AEFD-7695-64FA,Generate content cached input token count gemini 3.8 flash text,A1C3-9773-AA71,"135,974,898",count,13719,0,0,0,13719.102302,13719,신규
+Gemini API,AEFD-7695-64FA,Generate content output token count gemini 4 carbon text,0D64-5CF1-4B98,"506,894",count,13618,0,0,0,13617.757974,13618,신규
+Gemini API,AEFD-7695-64FA,Generate content input token count gemini 3.8 flash text,4F40-96C8-648E,"5,481,430",count,5542,0,0,0,5541.839865,5542,신규
+Gemini API,AEFD-7695-64FA,Generate content output token count gemini 3.8 flash text,C5EE-B267-EE7E,"612,274",count,3089,0,0,0,3088.974764,3089,신규
+Gemini API,AEFD-7695-64FA,Generate content input token count gemini 4 neon image,FE30-4406-B2A2,"230,209",count,928,0,0,0,927.902225,928,신규
+Gemini API,AEFD-7695-64FA,Generate content input token count gemini 4 carbon image,FD1C-2F8B-8A39,"67,213",count,361,0,0,0,361.136778,361,신규
+Gemini API,AEFD-7695-64FA,Generate content cached input token count gemini 4 neon image,F6F6-71E7-8550,"1,142,306",count,230,0,0,0,230.214312,230,신규
+Gemini API,AEFD-7695-64FA,Generate content cached input token count gemini 4 carbon image,6870-6AF0-E5EB,"824,975",count,222,0,0,0,221.630342,222,신규
+Gemini API,AEFD-7695-64FA,Generate content output token count gemini 3.5 flash lite text,5904-BFA2-5FD5,"40,915",count,137,0,0,0,137.429901,137,신규
+Cloud Run,152E-C115-5142,Services CPU Tier 2  (Request-based billing),085C-A237-027A,"2,189.1",second,99,0,0,0,98.824217,99,신규
+Gemini API,AEFD-7695-64FA,Generate content cached input token count gemini 3.8 flash image,EA50-85B9-CE87,"869,600",count,88,0,0,0,87.678126,88,신규
+Gemini API,AEFD-7695-64FA,Generate content input token count gemini 3.8 flash image,D4AA-2AC4-00B7,"45,697",count,46,0,0,0,46.154148,46,신규
+Cloud Run,152E-C115-5142,Cloud Run Network Internet Data Transfer Out AsiaPacific to AsiaPacific,9EA6-AE6D-E34E,0.23,gibibyte,38,0,0,0,37.529256,38,신규
+Cloud Run,152E-C115-5142,Services Memory Tier 2 (Request-based billing),600C-3782-6708,"6,089.55",gibibyte second,29,0,0,0,28.635932,29,신규
+Gemini API,AEFD-7695-64FA,Generate content output token count gemini 3.6 flash text,90DC-1471-C3D3,"4,166",count,22,0,0,0,21.606819,22,신규
+Cloud Storage,95FF-2EF5-5EA1,Standard Storage Singapore,76BA-5CAD-4338,0.14,gibibyte month,4,0,0,0,3.686385,4,신규
+Gemini API,AEFD-7695-64FA,Generate content input token count gemini 3.5 flash lite text,7207-AF1D-C15D,"5,741",count,2,0,0,0,2.314017,2,신규
+Gemini API,AEFD-7695-64FA,Generate content input token count gemini 3.6 flash text,2F9F-F0E4-699C,"1,063",count,1,0,0,0,1.109277,1,신규
+Cloud Run,152E-C115-5142,"Cloud Run Network Internet Data Transfer Out Intercontinental (Excl Oceania, Africa and China)",DBAA-7594-B9FA,0,gibibyte,0,0,0,0,0.464382,0,신규
+Cloud Run,152E-C115-5142,Cloud Run Network Data Transfer Out via Carrier Peering Network - Asia Pacific Based,8FA3-68EC-A5A2,0,gibibyte,0,0,0,0,0.063301,0,신규
+Gemini API,AEFD-7695-64FA,Generate content cached input token count gemini 3.5 flash lite text,3D01-132D-D29C,609,count,0,0,0,0,0.024542,0,신규
+Cloud Firestore,EE2C-7FAC-5E08,Cloud Firestore Enterprise Real-time Update Units Singapore (with free tier),00D6-B096-D738,240,count,0,0,0,0,0.000000,0,신규
+Cloud Logging,5490-F7B7-8DF6,Log Storage cost,143F-A1B0-E0BE,0.04,gibibyte,0,0,0,0,0.000000,0,신규
+Identity Platform,DC5D-D207-FD2F,Tier 1 Monthly Active Users,25AA-EC24-EA10,2,count,0,0,0,0,0.000000,0,신규
+Cloud Run,152E-C115-5142,Requests,2DA5-55D3-E679,"11,511",count,0,0,0,0,0.000000,0,신규
+Cloud Firestore,EE2C-7FAC-5E08,Cloud Firestore Enterprise Read Units Singapore (with free tier),2FA1-BCA9-8705,618,count,0,0,0,0,0.000000,0,신규
+Gemini API,AEFD-7695-64FA,Generate content search query gemini 3 free,7166-DCCD-7D46,253,count,0,0,0,0,0.000000,0,신규
+Cloud Firestore,EE2C-7FAC-5E08,Cloud Firestore Enterprise Write Units Singapore (with free tier),762D-F58A-2747,226,count,0,0,0,0,0.000000,0,신규
+Cloud SQL,9662-B51E-5089,Cloud SQL for PostgreSQL: Developer Storage in Singapore,8B50-54BB-8B47,11.34,gibibyte month,0,0,0,0,0.000000,0,신규
+,,,,,,,,,소계,239545.729837,239546
+,,,,,,,,,세금,0.000000,0
+,,,,,,,,,필터링된 합계,239545.137320,239545
