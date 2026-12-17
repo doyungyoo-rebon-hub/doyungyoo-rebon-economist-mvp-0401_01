@@ -1,0 +1,84 @@
+﻿현행 시스템의 실제 JSON DB(8,033건 리포트 · 333건 애널리스트 평가)와 산출 엔진을 전수 실사하고, KG제로인 B2B 납품용 데이터 상품 3종 스키마 설계 및 실데이터 추출 백엔드 API/스크립트 구현을 완료했습니다.
+________________
+
+
+1. 현행 시스템 DB·로직 실사 및 판매 가능 여부 진단
+종합 판정: 리포트 메타데이터·목표가·발행가 기반의 **컨센서스 분산·수정 지표([상품 B] 일부)**는 즉시 추출 가능하나, **실적 추정 오차율(9대 항목)·사후 주가 적중률([상품 A]·[상품 C] 핵심)**에는 해시 시드 기반 모의 추정 로직이 혼재되어 있어 아래 결함 보완 후 정식 유상 공급해야 합니다.
+① 실제 적재 vs 모의·미구현 필드 구분표
+영역
+	실제 적재·구현 필드 (판매/파생 활용 가능)
+	모의(Mock)·결정론적 시드 / 미구현 필드
+	마스터 리포트 DB (3,528건)
+	nid, stockCode(6자리), stockName, sector, brokerName, analystName, publishDate, targetPrice, currentPrice, investmentOpinion, objectivityScore, sentimentScore, contentHash
+	depthScore, downloads 미적재 (Null)
+	월별 배치 리포트 DB (4,505건)
+	nid, stockCode, stockName, sector, brokerName, analystName, publishDate, targetPrice, currentPriceAtPublish, depthScore, hits, downloads
+	investmentOpinion(4,505건 전수 누락), objectivityScore, sentimentScore, bodyText 미적재
+	실적 추정 오차율 (40% KPI)
+	9대 복합 가중치 산식 프레임워크(1Q 20%·2Q 30%·3Q 50% × 영업이익 60%·매출 20%·순이익 20%)
+	전 상장사 DART 분기 실적·애널리스트별 추정치 실데이터 미연동 (nameHash 시드 + 고정 모의 실적 baseActual 사용)
+	목표가 적중률·사후 수익률
+	발간 시점 targetPrice 및 currentPrice 실측값 (8,033건 결측 0건)
+	사후 3·6·12개월 KRX 수정주가 시계열 미연동 (returnRate 역산 근사치 투입), 알테오젠(196170) 등 일부 종목만 DART/KRX Provenance 구현
+	애널리스트 평가 원장 (333건)
+	totalScore, rank, isResigned, isAwardExcluded, isTarget24, pastBrokers, reportCount
+	baseHitRate, avgDisparity, contrarianScore, salesPipelineAmount, careerYears, isRookie 일부 해시 시드 및 24명 벤치마크 캘리브레이션 오버라이드 적용
+	② B2B 납품 전 즉시 수정해야 할 6대 데이터 결함
+1. 동명이인·다중섹터 중복 및 비실명 충돌: 267개 고유 성명 중 168명이 복수 증권사 이력을 가지며, 평가 원장(333건) 내 54명이 복수 섹터 중복 및 [성명 비공개] 2건 동일 문자열로 존재 → 불변 식별자 analyst_uid (ANL_ + 성명·증권사 해시) 발급 적용.
+2. 팀/공동명의 리포트 혼입: 8,033건 중 **31건**이 리서치센터, 기업분석팀, 공동연구원 등 팀 단위 저자명 → 개인 신뢰도 및 컨센서스 산출 시 is_team_account 플래그로 분리 제외.
+3. 실적 오차율 0·음수·적자 전환 폭발 방지: 현행 |A - F| / |A| 산식은 적자 전환 또는 실적 0 근접 시 오차율이 무한대로 폭증 → min(1.0, |A - F| / max(|A|, |F|, 최소분모)) 형태의 유계(Bounded) sMAPE + 방향성 불일치 패널티로 교체 필요.
+4. Corporate Action(액면분할·무상증자·권리락) 미보정: 발행 시점 액면 기준 targetPrice/currentPrice만 저장되어 있어 KRX 수정주가 계수(adj_factor) 곱셈 보정 파이프라인 필수.
+5. 목표가 하향 편향 결측 & 투자의견 공백: 8,033건 중 targetPrice < currentPrice인 리포트가 0건이며, 4,505건에 investmentOpinion이 누락 → opinion_coverage_pct 필드 병기 의무화.
+6. 배치 데이터 집중도 왜곡: 일부 대형주(SK하이닉스, LG에너지솔루션)의 최근 90일 리포트(144건)가 단일 증권사·소수 애널리스트(3명)에 과집중되어 있어, 동일 애널리스트 최신 1건만 반영하는 대표성 필터([상품 C] 적용) 필수.
+________________
+
+
+2. KG제로인 공급용 B2B 데이터 상품 3종 스키마 (Data Dictionary)
+모든 상품은 물리적 Allowlist 추출을 적용해 리포트 원문(bodyText, paragraphs, aiSummary), PDF 경로(pdfUrl, reportUrl, standardFileName)를 완전히 배제합니다.
+[상품 A] 애널리스트 평가·신뢰도 마스터 (Analyst Reliability Score)
+* 적재 단위 / 갱신 주기: (analyst_uid, period_key, canonical_sector) / 분기 실적 확정 후(연 4회) + 월간 롤링
+* 저작권 안전성: 파생 평가 점수·가중치·익명화 가능한 UID만 제공 (원문 텍스트 0%)
+* 핵심 스키마:
+   * 식별·속성: analyst_uid(VARCHAR), analyst_name, broker_name, canonical_sector, period_key, is_team_account, is_transferred, is_resigned, is_award_excluded, report_count
+   * 점수·가중치: total_score(DECIMAL 5,2), grade_tier(S+/S/A+/A/B+/B), reliability_weight (clamp((total_score - 60)/40, 0.05, 1.00) × clamp(report_count/15, 0.40, 1.00), 0.02~1.00)
+   * 6대 KPI: target_price_accuracy_score(30%), earnings_est_accuracy_score(40%), weighted_avg_error_rate_pct, logic_validity_score(10%), risk_analysis_score(10%), publication_freq_score(5%), market_attention_score(5%)
+   * 출처·검증: data_provenance_tier(BENCHMARK_CALIBRATED/SEEDED_ESTIMATE), scoring_version, lineage_id, validation_status, copyright_clearance
+[상품 B] 종목별 목표주가·실적 전망 변화 및 분산 지표 (Consensus Dispersion & Revision)
+* 적재 단위 / 갱신 주기: (stock_code, as_of_date, lookback_days) / 일간(Daily 장 마감 후)
+* 저작권 안전성: 리포트 제목·요약·본문·URL 일체 제거, 순수 통계 집계치만 제공
+* 핵심 스키마:
+   * 커버리지: stock_code, stock_name, canonical_sector, as_of_date, lookback_days, active_report_count, team_report_excluded_count, distinct_analyst_count, distinct_broker_count
+   * 목표가 분산: tp_mean, tp_median, tp_min, tp_max, tp_std_dev, tp_cv_pct (tp_std_dev / tp_mean × 100, 의견 불일치도)
+   * 괴리율·수정 추세: ref_current_price_latest, implied_upside_mean_pct, implied_upside_median_pct, implied_upside_spread_pct, revision_up_count, revision_down_count, revision_unchanged_count, net_revision_ratio ((상향 - 하향) / 연속비교건수)
+   * 의견·품질 완성도: buy_ratio_pct, hold_ratio_pct, sell_ratio_pct, opinion_coverage_pct, avg_objectivity_score, avg_depth_score, avg_sentiment_score
+[상품 C] 성과 가중 컨센서스 (Performance-Weighted Consensus)
+* 적재 단위 / 갱신 주기: (stock_code, as_of_date, half_life_days) / 일간(Daily 장 마감 후)
+* 산출 공식: 종목별 동일 애널리스트의 가장 최근 유효 리포트 1건만 취한 뒤 시간 감쇄 가중치 적용
+   * 유효 가중치: effective_weight = reliability_weight × exp(-ln(2) × elapsed_days / half_life_days) (반감기 기본 45일)
+   * 성과 가중 목표가: pw_target_price = Σ(target_price_i × effective_weight_i) / Σ(effective_weight_i)
+   * 스마트 알파 괴리: alpha_spread_pct = (pw_target_price - naive_target_price) / naive_target_price × 100 (고신뢰 애널리스트와 단순 평균 간 괴리)
+________________
+
+
+3. 정합성 검증 및 감사 추적(Audit Trail) 메커니즘
+* 원천 스냅샷 무결성: /api/external/kgzeroin/audit-manifest에서 원천 JSON 파일별 SHA-256 체크섬(masterDbSha256, hofDbSha256, batchCombinedSha256)과 결측·중복 감사 카운트를 실시간 제공합니다.
+* 레코드 단위 재현성 보장: 모든 산출 행에 아래 4대 감사 필드를 강제 부착합니다.
+   * scoring_version: 산식 버전 태그 (예: v1.9.1-kgz-1.0)
+   * lineage_id: (식별자 + 기준일 + 입력 리포트 NID 목록 + scoring_version)의 결정론적 SHA-256 해시 → 동일 입력·동일 산식이면 항상 동일한 lineage_id 재생성
+   * validation_status: VERIFIED, PARTIAL_MOCK_BENCHMARK, PARTIAL_MISSING_OPINION, PARTIAL_WEIGHT_FALLBACK, FLAGGED_REVIEW 중 자동 판정
+   * copyright_clearance: DERIVED_QUANT_ONLY_NO_TEXT 고정 선언
+________________
+
+
+4. B2B API 엔드포인트 및 10건 샘플 추출 검증 결과
+실제 데이터(8,033건 리포트 · 333건 평가)를 읽어 JSON 및 CSV로 즉시 추출하는 읽기 전용 B2B API와 CLI 스크립트를 구현·검증했습니다.
+* 추가된 읽기 전용 B2B API (x-api-key 인증 필수):
+   * GET /api/external/kgzeroin/audit-manifest — 원천 체크섬 및 결측/중복 감사 결과
+   * GET /api/external/kgzeroin/product-a/analyst-reliability?format=json|csv&limit=10
+   * GET /api/external/kgzeroin/product-b/consensus-dispersion?format=json|csv&limit=10&windowDays=90
+   * GET /api/external/kgzeroin/product-c/weighted-consensus?format=json|csv&limit=10&windowDays=90&halfLifeDays=45
+* 실데이터 샘플 생성 완료: npx tsx scripts/export-kgzeroin-samples.ts 실행으로 상품 A·B·C 각 10건씩의 JSON/CSV 샘플이 downloads/kgzeroin_samples/에 생성·검증되었습니다 (예: 상품 A 한유정 total_score: 97.15, reliability_weight: 0.9288 / 상품 B 000660 SK하이닉스 tp_mean: 272986, tp_cv_pct: 5.8, opinion_coverage_pct: 0 / 상품 C 012450 한화에어로스페이스 pw_target_price: 406052, alpha_spread_pct: -2.45%).
+* 적용된 보안·저작권 보호 장치:
+   * EXTERNAL_API_KEY를 서버 환경변수에서만 검증(GET/HEAD 전용, 미설정 시 503, 오인증 시 401)하여 키가 클라이언트에 노출되지 않습니다.
+   * 물리적 Allowlist 투영으로 bodyText, paragraphs, aiSummary, pdfUrl, reportUrl 필드가 응답에 전혀 포함되지 않음을 자동 검증했습니다(0건 노출).
+   * CSV 다운로드 시 셀 앞 수식 문자(=, +, -, @)를 자동 중화해 스프레드시트 수식 주입을 차단합니다.

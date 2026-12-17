@@ -1,0 +1,42 @@
+{
+  "version": "VERSION 1.9.2",
+  "releaseDate": "2026-12-16",
+  "createdAt": "2026-12-16T04:41:25.119Z",
+  "scoringVersion": "v1.9.2-kgz-1.0",
+  "asOfDate": "2026-10-30",
+  "archiveFile": "downloads/backups/analyst_report_eval_v1.9.2_backup.zip",
+  "excludedSensitiveOrTransient": [
+    ".env",
+    ".env.local",
+    "node_modules/",
+    "dist/",
+    ".git/",
+    ".aistudio/",
+    "backups/",
+    "downloads/backups/",
+    "*.log"
+  ],
+  "sourceChecksums": {
+    "masterDbSha256": "680a2463cebb2761cc6cd798bcd63dffd30032c05522b28ea04a28ae50cc26b0",
+    "hofDbSha256": "9a4453c5b9030d64e9d7953055c45f824d8ce6a7bcdd3cd2699a49f9fc0b028d",
+    "batchFilesCount": 6,
+    "batchCombinedSha256": "f2bace34fc3ee714b8803bf72c2a36064eb2e09739d83e98c4f55c988f07c9ab"
+  },
+  "datasetMetrics": {
+    "uniqueVerifiedReports": 8033,
+    "masterReportsCount": 3528,
+    "batchReportsCount": 4505,
+    "evaluatedAnalystsCount": 333,
+    "hallOfFameTop20Count": 20,
+    "masterRosterCount": 106,
+    "kgZeroinExports": {
+      "productA_AnalystReliability": 333,
+      "productB_ConsensusDispersion": 462,
+      "productC_WeightedConsensus": 461
+    }
+  },
+  "fileCount": 154,
+  "zipSizeBytes": 21792338,
+  "zipSizeMB": 20.78,
+  "zipSha256": "3e11d837d3358d8e24f3f9748f68f27a61cbd337f634b86ae54a0e07087da862"
+}

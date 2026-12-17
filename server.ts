@@ -172,6 +172,8 @@ import {
   generateFinalEvaluation,
   KPI_2026_WEIGHTS,
 } from "./src/utils/evaluationEngine2026.ts";
+import { createExternalApiRouter } from "./src/server/externalApiRouter.ts";
+import { createKgZeroinRouter } from "./src/server/kgZeroinRouter.ts";
 function resolveDbFilePath(subPath) {
   const currentDir = serverDir || process.cwd();
   const candidates = [
@@ -383,8 +385,8 @@ const ai = apiKey
 const healthHandler = __name((req, res) => {
   res.json({
     status: "ok",
-    version: "VERSION 1.9.1",
-    releaseDate: "2026-11-12",
+    version: "VERSION 1.9.2",
+    releaseDate: "2026-12-16",
     hasGeminiKey: !!apiKey,
     timestamp: new Date().toISOString(),
   });
@@ -394,22 +396,52 @@ app.get("/healthz", healthHandler);
 app.get("/livez", healthHandler);
 app.get("/readyz", healthHandler);
 app.get("/_ah/health", healthHandler);
+app.use("/api/external/kgzeroin", createKgZeroinRouter({ resolveDbFilePath }));
+app.use("/api/external", createExternalApiRouter({ resolveDbFilePath }));
 app.get("/api/version", (req, res) => {
   res.json({
     success: true,
-    currentVersion: "VERSION 1.9.1",
-    releaseDate: "2026-11-12",
-    name: "AI 증권사 리포트 평가 & 파이프라인 대시보드",
+    currentVersion: "VERSION 1.9.2",
+    releaseDate: "2026-12-16",
+    name: "AI 증권사 리포트 평가 & B2B 데이터 허브",
     description:
-      "차세대 실시간 인텔리전스 & AI 리포트 분석 파이프라인 (VERSION 1.9.1 - 2026 합성 시뮬레이션 데이터 정제 & 실물 공시 기반 조선/방산 어워즈 재산정 완료)",
+      "실물 공시 검증 8,033건 · REBON INSIGHT 외부 연동 API · KG제로인 B2B 3종 파생 데이터 API/Export 구축 및 Cloud Run 배포 최적화 완료 (VERSION 1.9.2)",
   });
 });
 app.get("/api/versions", (req, res) => {
   res.json({
     success: true,
-    currentVersion: "VERSION 1.8.4",
-    releaseDate: "2026-10-30",
+    currentVersion: "VERSION 1.9.2",
+    releaseDate: "2026-12-16",
     versions: [
+      {
+        version: "VERSION 1.9.2",
+        releaseDate: "2026-12-16",
+        title:
+          "REBON INSIGHT 외부 연동 API · KG제로인 B2B 3종 데이터 상품 & Cloud Run 배포 최적화 (VERSION 1.9.2)",
+        summary:
+          "8,033건 정제 리포트·333건 애널리스트 평가 원장을 기반으로 x-api-key 인증 읽기 전용 외부 연동 API(/api/external/*), 마이그레이션 키트, KG제로인 B2B 3종 파생 지표 API·전체 Export 및 Cloud Run 경량 배포 구성을 완료한 최신 백업 버전입니다.",
+        isCurrent: true,
+        highlights: [
+          "x-api-key 인증 읽기 전용 외부 연동 API(/api/external/*) 및 REBON INSIGHT 마이그레이션 키트 구축",
+          "KG제로인 B2B 3종 파생 지표(신뢰도·컨센서스 분산·성과 가중 컨센서스) Allowlist API 및 페이지네이션 지원",
+          "전체 커버리지(333명 · 462종목) JSON/CSV Export 및 CSV 수식 주입 방어·SHA-256 감사 계보(lineage_id) 적용",
+          "Cloud Run Publish 최적화 및 VERSION 1.9.2 신규 무손실 백업(analyst_report_eval_v1.9.2_backup.zip) 생성",
+        ],
+      },
+      {
+        version: "VERSION 1.9.1",
+        releaseDate: "2026-11-12",
+        title:
+          "2026 합성 시뮬레이션 데이터 정제 & 실물 공시 기반 어워즈 재산정 확정 (VERSION 1.9.1)",
+        summary:
+          "원시 수집 9,518건 중 합성 시뮬레이션·퇴사 제외분 1,485건을 정밀 제거하여 100% 실물 검증 리포트 8,033건 복원 및 조선/방산 공식 1위 승계(이한결) 확정",
+        isCurrent: false,
+        highlights: [
+          "합성 시뮬레이션 및 퇴사 제외 1,485건 정제 → 실물 검증 8,033건 확정",
+          "조선/중공업/방산 이한결(키움증권, 93.45점) 공식 1위 승계 확정",
+        ],
+      },
       {
         version: "VERSION 1.8.4",
         releaseDate: "2026-10-30",
@@ -417,7 +449,7 @@ app.get("/api/versions", (req, res) => {
           "2026.10.30 장 마감 전수(9,518건) 완결 수집 및 분석 기준 확정 (VERSION 1.8.4)",
         summary:
           "데이터 수집 및 분석 기준기를 2026년 10월 30일 장 마감까지 12개월 전수(총 9,518건, +820건 완결 수집)로 확대 확정하고, 가중 평균 오차율 모델 40% 및 10대 섹터 챔피언십(한유정 종합대상 97.15점, 지인해 플랫폼 1위 94.49점 승계, 이선화 KB증권 퇴사 시상 제외, 5대사 1위 비공개 승계) 무결성 재평가 완료",
-        isCurrent: true,
+        isCurrent: false,
         highlights: [
           "수집 및 평가 기준 2025.11.01 ~ 2026.10.30 (장 마감 전수) 12개월 총 9,518건 완결 연동",
           "10월분 리서치 리포트(820건) 전수 크롤링 및 메타데이터/PDF 아카이빙 DB 적재 완료",
@@ -611,7 +643,11 @@ app.get("/api/export-project-zip", (req, res) => {
           item === "dist" ||
           item === ".git" ||
           item === ".cache" ||
+          item === ".aistudio" ||
           item === "backups" ||
+          item === ".env" ||
+          (item.startsWith(".env.") && item !== ".env.example") ||
+          item.endsWith(".log") ||
           item.endsWith(".zip")
         )
           continue;
@@ -624,10 +660,16 @@ app.get("/api/export-project-zip", (req, res) => {
               path.join(zipPathPrefix, "downloads", "database"),
             );
           }
-          ["extracted_roster.json", "final_master_roster.json", "naver_stock_reports_cache.json"].forEach(f => {
+          ["extracted_roster.json", "final_master_roster.json", "naver_stock_reports_cache.json", "rebon_insight_migration_kit.zip"].forEach(f => {
             const fp = path.join(downloadsDir, f);
             if (fs.existsSync(fp)) {
               zip.addLocalFile(fp, path.join(zipPathPrefix, "downloads"));
+            }
+          });
+          ["kgzeroin_samples", "kgzeroin_exports"].forEach(sub => {
+            const subDir = path.join(downloadsDir, sub);
+            if (fs.existsSync(subDir)) {
+              zip.addLocalFolder(subDir, path.join(zipPathPrefix, "downloads", sub));
             }
           });
           if (isFull) {
@@ -658,8 +700,8 @@ app.get("/api/export-project-zip", (req, res) => {
     addDirectoryFiltered(rootDir, "");
     const zipBuffer = zip.toBuffer();
     const filename = isFull
-      ? "analyst_report_eval_v1.8.3_full_backup.zip"
-      : "analyst_report_eval_v1.8.3_onprem_source.zip";
+      ? "analyst_report_eval_v1.9.2_full_backup.zip"
+      : "analyst_report_eval_v1.9.2_onprem_source.zip";
     res.setHeader("Content-Type", "application/zip");
     res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
     res.setHeader("Content-Length", zipBuffer.length);
@@ -669,6 +711,27 @@ app.get("/api/export-project-zip", (req, res) => {
     res
       .status(500)
       .json({ error: "Failed to create export zip", details: err.message });
+  }
+});
+app.get("/api/export-v1-9-2-backup-zip", (req, res) => {
+  try {
+    const candidatePaths = [
+      path.join(process.cwd(), "downloads", "backups", "analyst_report_eval_v1.9.2_backup.zip"),
+      path.join(process.cwd(), "backups", "v1.9.2", "analyst_report_eval_v1.9.2_backup.zip")
+    ];
+    for (const p of candidatePaths) {
+      if (fs.existsSync(p)) {
+        const stat = fs.statSync(p);
+        res.setHeader("Content-Type", "application/zip");
+        res.setHeader("Content-Disposition", 'attachment; filename="analyst_report_eval_v1.9.2_backup.zip"');
+        res.setHeader("Content-Length", stat.size);
+        return fs.createReadStream(p).pipe(res);
+      }
+    }
+    return res.redirect(307, "/api/export-project-zip?full=true");
+  } catch (err: any) {
+    console.error("Export v1.9.2 zip failed:", err);
+    res.status(500).json({ error: "Failed to download v1.9.2 backup", details: err.message });
   }
 });
 app.get("/api/export-v1-9-1-backup-zip", (req, res) => {

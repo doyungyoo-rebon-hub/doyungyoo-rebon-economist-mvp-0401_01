@@ -1,0 +1,15 @@
+.git/
+.aistudio/
+node_modules/
+dist/
+backups/
+downloads/backups/
+downloads/database/*.bak.json
+downloads/database/*.tmp
+*.log
+.env
+.env.local
+server.js
+server.clean.js
+naver_stock.html
+naver_test.html

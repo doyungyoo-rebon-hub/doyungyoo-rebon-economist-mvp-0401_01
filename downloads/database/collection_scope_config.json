@@ -1,5 +1,5 @@
 {
-  "version": "VERSION 1.9.1",
+  "version": "VERSION 1.9.2",
   "scopePeriod": "2025-11-01 ~ 2026-10-30",
   "rawTargetReports": 9518,
   "retiredExcludedReports": 83,
@@ -9,5 +9,5 @@
   "totalReports": 8033,
   "verifiedCleanReports": 8033,
   "simulationPurged": true,
-  "updatedAt": "2026-11-12T08:26:15.661Z"
+  "updatedAt": "2026-12-16T04:38:00.000Z"
 }

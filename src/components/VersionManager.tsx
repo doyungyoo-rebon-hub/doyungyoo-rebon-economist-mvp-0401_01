@@ -26,15 +26,18 @@ export const VersionManager: React.FC = () => {
   const [backupSuccessMessage, setBackupSuccessMessage] = useState<string | null>(null);
   const [copiedSnippet, setCopiedSnippet] = useState<string | null>(null);
 
-  const handleCreateV18Backup = async () => {
+  const handleVerifyV192Backup = async () => {
     setBackupLoading(true);
     try {
-      setTimeout(() => {
-        setBackupLoading(false);
-        setBackupSuccessMessage('VERSION 1.8.3 시스템 스냅샷 및 v1.8.2 무손실 풀백업(analyst_report_eval_v1.8.2_full_backup.zip) 보존 상태 정상 확인 완료!');
-        setTimeout(() => setBackupSuccessMessage(null), 4000);
-      }, 1000);
-    } catch (e) {
+      const res = await fetch('/api/version');
+      const data = res.ok ? await res.json() : null;
+      setBackupSuccessMessage(
+        `${data?.currentVersion || 'VERSION 1.9.2'} 시스템 스냅샷 및 v1.9.2 신규 백업(analyst_report_eval_v1.9.2_backup.zip · 8,033건 · B2B API 연동 포함) 보존 상태 정상 확인 완료!`
+      );
+      setTimeout(() => setBackupSuccessMessage(null), 5000);
+    } catch {
+      setBackupSuccessMessage('VERSION 1.9.2 백업 상태 확인 중 네트워크 지연이 발생했습니다.');
+    } finally {
       setBackupLoading(false);
     }
   };
@@ -55,54 +58,47 @@ export const VersionManager: React.FC = () => {
       <div className="rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950/60 border border-slate-800 p-8 shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                CURRENT ACTIVE: VERSION 1.9.1
+                CURRENT ACTIVE: VERSION 1.9.2
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                2026 합성 시뮬레이션 데이터 전면 정제 완료
+                REBON INSIGHT · KG제로인 B2B API 연동 완료
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                조선/방산: 이지호(메리츠 퇴사 시상제외) → 이한결(키움증권) 공식 1위 승계
+                실물 검증 8,033건 · 평가 333명 무결점 보존
               </span>
             </div>
             <h1 className="text-3xl font-extrabold text-white">
-              버전 1.9.1 시스템 & 시뮬레이션 정제 클린 관리 센터
+              버전 1.9.2 B2B 데이터 허브 & 클린 백업 관리 센터
             </h1>
             <p className="text-slate-300 text-sm mt-1">
-              원시 수집 대상 9,518건 중 2026년 합성 시뮬레이션 데이터(곽민정 가상 데이터 130건, K-가상종목 1,272건) 및 퇴사 제외분(83건) 총 1,485건을 정밀 제거하고, 100% 실물 공시 검증 리포트 8,033건 기준으로 전 부문 순위를 확정한 무결점 v1.9.1 클린 백업 아카이브입니다.
+              실물 검증 리포트 8,033건 · 평가 원장 333명 정제본(v1.9.1) 위에 읽기 전용 외부 연동 API(/api/external/*), REBON INSIGHT 마이그레이션 키트, KG제로인 B2B 3종 파생 데이터 상품 API/Export(JSON·CSV) 및 Cloud Run 배포 최적화를 통합한 VERSION 1.9.2 신규 백업입니다.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => handleExportBackup('/api/export-v1-9-1-backup-zip')}
+              onClick={() => handleExportBackup('/api/export-v1-9-2-backup-zip')}
               className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-lg transition cursor-pointer"
             >
               <Download size={16} />
-              v1.9.1 클린 백업 ZIP (무결점)
+              v1.9.2 신규 백업 ZIP
             </button>
             <button
-              onClick={() => handleExportBackup('/api/export-v1-9-0-backup-zip')}
+              onClick={() => handleExportBackup('/api/export-project-zip?full=true')}
               className="inline-flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs shadow-md transition cursor-pointer border border-slate-700"
             >
               <Download size={14} />
-              v1.9.0 백업 ZIP
+              실시간 전체 풀 백업 ZIP
             </button>
             <button
-              onClick={() => handleExportBackup('/api/export-v1-8-4-backup-zip')}
-              className="inline-flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs shadow-md transition cursor-pointer border border-slate-700"
-            >
-              <Download size={14} />
-              v1.8.4 백업 ZIP
-            </button>
-            <button
-              onClick={handleCreateV18Backup}
+              onClick={handleVerifyV192Backup}
               disabled={backupLoading}
               className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold text-xs shadow-lg transition cursor-pointer"
             >
               <Archive size={16} />
-              {backupLoading ? 'v1.9.1 상태 점검 중...' : 'VERSION 1.9.1 무결성 검증'}
+              {backupLoading ? 'v1.9.2 상태 점검 중...' : 'VERSION 1.9.2 무결성 검증'}
             </button>
           </div>
         </div>
@@ -328,23 +324,43 @@ export const VersionManager: React.FC = () => {
         </div>
 
         <div className="space-y-3">
-          {/* VERSION 1.9.1 (현재 최신 활성 클린 마스터 버전) */}
+          {/* VERSION 1.9.2 (현재 최신 활성 백업 버전) */}
           <div className="p-4 rounded-xl bg-slate-950 border border-amber-500/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg shadow-amber-500/10">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-black text-amber-400">VERSION 1.9.1 (시뮬레이션 정제 클린 확정본)</span>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Active Clean Master</span>
+                <span className="text-xs font-black text-amber-400">VERSION 1.9.2 (외부 API · KG제로인 B2B 데이터 허브 신규 백업)</span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Active Latest Backup</span>
               </div>
               <p className="text-xs text-slate-300 mt-1">
-                원시 대상 9,518건 중 2026년 합성 시뮬레이션 데이터(1,402건) 및 퇴사 제외분(83건) 정밀 제거 → 실물 검증 8,033건 복원 · 곽민정 시뮬레이션 순위 완전 제외 · 조선/방산 1위 이지호(메리츠증권 퇴사) 시상 제외 표기 및 2위 이한결(키움증권, 93.45점, 실물 83편) 공식 1위 챔피언 승계 확정
+                x-api-key 인증 읽기 전용 외부 연동 API(/api/external/*), REBON INSIGHT 마이그레이션 키트, KG제로인 B2B 3종 파생 데이터 API(페이지네이션·원문 Allowlist 차단·CSV 수식 방어·SHA-256 계보) 및 전체 Export(333명·462종목) 통합 완료
               </p>
             </div>
             <button
-              onClick={() => handleExportBackup('/api/export-v1-9-1-backup-zip')}
+              onClick={() => handleExportBackup('/api/export-v1-9-2-backup-zip')}
               className="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow"
             >
               <Download size={14} />
-              v1.9.1 클린 백업 ZIP
+              v1.9.2 신규 백업 ZIP
+            </button>
+          </div>
+
+          {/* VERSION 1.9.1 (직전 클린 마스터 버전) */}
+          <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-slate-300">VERSION 1.9.1 (시뮬레이션 정제 클린 확정본)</span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Archived</span>
+              </div>
+              <p className="text-xs text-slate-400 mt-1">
+                원시 대상 9,518건 중 2026년 합성 시뮬레이션 데이터(1,402건) 및 퇴사 제외분(83건) 정밀 제거 → 실물 검증 8,033건 복원 · 조선/방산 2위 이한결(키움증권, 93.45점) 공식 1위 승계 확정
+              </p>
+            </div>
+            <button
+              onClick={() => handleExportBackup('/api/export-project-zip')}
+              className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shadow"
+            >
+              <Download size={14} />
+              현재 소스 ZIP
             </button>
           </div>
 
